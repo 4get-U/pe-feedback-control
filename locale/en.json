@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Feedback Control Workbench",
+    "description": "Turn up to four zero and pole roots into digital A/B coefficients. Choose from six discretization methods and inspect the result instantly."
+  }
+}

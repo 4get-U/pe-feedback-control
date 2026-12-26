@@ -1,0 +1,21 @@
+# Dependencies and local caches
+node_modules/
+.npm-cache/
+.pnpm-store/
+.tmp/
+
+# Local release and marketplace submission kit (not part of the plugin package)
+submission/
+
+# Build and test artifacts
+*.tgz
+coverage/
+tests/__pycache__/
+*.pyc
+*.log
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

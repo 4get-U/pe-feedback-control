@@ -1,0 +1,71 @@
+{
+  "name": "pe-feedback-control",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Power-electronics feedback-control workbench: manual 0–4 zeros and 0–4 poles with gain K0, second-order peak and notch filter design, six discretization methods, a live open-loop Bode panel and an agent tool.",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "power-electronics",
+    "feedback-control",
+    "compensator",
+    "discretization",
+    "bode-plot"
+  ],
+  "license": "Apache-2.0",
+  "author": "4get-U",
+  "homepage": "https://github.com/4get-U/pe-feedback-control#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/4get-U/pe-feedback-control.git"
+  },
+  "bugs": {
+    "url": "https://github.com/4get-U/pe-feedback-control/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "pe-control-core.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "scripts/build.mjs",
+    "src/*",
+    "tests/*.mjs",
+    "tests/*.py"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/verify.mjs && node tests/verify-filters.mjs",
+    "test:reference": "python tests/verify_scipy.py && python tests/verify_high_precision.py"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
